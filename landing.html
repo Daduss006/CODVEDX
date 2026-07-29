@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sohan · NovaCore SPA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e8e0d0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background - Black & Gold */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(-45deg, #0a0a0a, #1a1208, #0a0a0a, #1a0f05);
+            background-size: 400% 400%;
+            animation: gradientBG 25s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Gold Glow Orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+        .glow-orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: rgba(212, 175, 55, 0.06);
+            top: -200px;
+            right: -200px;
+        }
+        .glow-orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: rgba(212, 175, 55, 0.04);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 5s;
+        }
+        .glow-orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: rgba(212, 175, 55, 0.05);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+        .glow-orb:nth-child(4) {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 215, 0, 0.03);
+            top: 20%;
+            left: 10%;
+            animation-delay: 3s;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(20px, -20px) scale(1.05); }
+        }
+
+        /* Gold Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(-10vh) scale(1) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ---------- HEADER - Black & Gold ---------- */
+        .main-header {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.8);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ffd700, #f0c040, #d4af37, #ffd700);
+            background-size: 300% 300%;
+            animation: shimmer 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .logo small {
+            font-size: 0.7rem;
+            -webkit-text-fill-color: #8a7a50;
+            background: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #b8a880;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.2rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ffd700, #d4af37);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffd700;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .btn-outline {
+            padding: 0.5rem 1.6rem;
+            border-radius: 40px;
+            border: 1.5px solid rgba(212, 175, 55, 0.3);
+            background: transparent;
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            opacity: 0;
+            transition: 0.3s;
+            border-radius: 40px;
+        }
+        .btn-outline:hover {
+            color: #0a0a0a;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.2);
+        }
+        .btn-outline:hover::before {
+            opacity: 1;
+        }
+        .btn-outline span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- SECTIONS ---------- */
+        .page-section {
+            padding: 5rem 0;
+            min-height: 70vh;
+            display: none;
+            animation: fadeUp 0.7s ease forwards;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.03);
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+        .page-section h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: #f0e8d0;
+        }
+        .page-section h2 i {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .page-section .sub-text {
+            color: #b8a880;
+            max-width: 600px;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ---------- HOME HERO ---------- */
+        .hero-flex {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1 1 45%;
+        }
+        .hero-content .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.08);
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            margin-bottom: 1rem;
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.05); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.1); }
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.02em;
+            color: #f0e8d0;
+        }
+        .hero-content h1 i {
+            background: linear-gradient(135deg, #ffd700, #d4af37, #f0c040);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            color: #b8a880;
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2.5rem;
+        }
+        .hero-stats .stat {
+            text-align: left;
+        }
+        .hero-stats .stat .number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .hero-stats .stat .number .trend {
+            font-size: 0.8rem;
+            color: #d4af37;
+        }
+        .hero-stats .stat .label {
+            font-size: 0.8rem;
+            color: #8a7a50;
+        }
+        .hero-image {
+            flex: 1 1 45%;
+            text-align: center;
+        }
+        .hero-image .image-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .hero-image .image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 215, 0, 0.05));
+            filter: blur(30px);
+            z-index: -1;
+        }
+        .hero-image img {
+            max-width: 100%;
+            width: 480px;
+            border-radius: 2rem;
+            box-shadow: 0 30px 60px -20px rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            transition: 0.4s;
+        }
+        .hero-image img:hover {
+            transform: scale(1.02) rotate(-1deg);
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 40px 80px -20px rgba(212, 175, 55, 0.15);
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0a0a0a;
+            padding: 0.9rem 2.4rem;
+            border-radius: 60px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 24px rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 40px rgba(212, 175, 55, 0.3);
+        }
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            color: #d4af37;
+            padding: 0.9rem 2.4rem;
+            border-radius: 60px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- FEATURES ---------- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            padding: 2rem 1.8rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.04);
+            transition: 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.02), rgba(255, 215, 0, 0.01));
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.15);
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 12px 50px rgba(212, 175, 55, 0.03);
+        }
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        .feature-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.06);
+            padding: 0.6rem;
+            border-radius: 16px;
+            color: #d4af37;
+            transition: 0.3s;
+        }
+        .feature-card:hover .icon {
+            background: rgba(212, 175, 55, 0.12);
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.05);
+        }
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+            color: #f0e8d0;
+        }
+        .feature-card p {
+            color: #b8a880;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- PRICING ---------- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.04);
+            text-align: center;
+            transition: 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 12px 50px rgba(212, 175, 55, 0.03);
+        }
+        .pricing-card.popular {
+            border-color: rgba(212, 175, 55, 0.15);
+            background: rgba(212, 175, 55, 0.03);
+            box-shadow: 0 4px 30px rgba(212, 175, 55, 0.04);
+        }
+        .pricing-card.popular::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 1.5rem;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .pricing-card .plan-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f0e8d0;
+        }
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: #ffd700;
+        }
+        .pricing-card .price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #8a7a50;
+        }
+        .pricing-card .popular-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0a0a0a;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 1.2rem 0;
+            text-align: left;
+        }
+        .pricing-card ul li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: #b8a880;
+        }
+        .pricing-card ul li i {
+            color: #d4af37;
+            margin-right: 0.5rem;
+        }
+        .pricing-card .btn-outline {
+            width: 100%;
+            padding: 0.7rem;
+        }
+
+        /* ---------- TESTIMONIALS ---------- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.04);
+            transition: 0.3s;
+        }
+        .testimonial-card:hover {
+            border-color: rgba(212, 175, 55, 0.08);
+            transform: translateY(-5px);
+        }
+        .testimonial-card .stars {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .testimonial-card blockquote {
+            font-style: italic;
+            color: #d4c8b0;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .testimonial-card .author img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(212, 175, 55, 0.08);
+        }
+        .testimonial-card .author .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #f0e8d0;
+        }
+        .testimonial-card .author .role {
+            font-size: 0.75rem;
+            color: #8a7a50;
+        }
+
+        /* ---------- ABOUT ---------- */
+        .about-grid {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.04);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+        .about-grid:hover {
+            border-color: rgba(212, 175, 55, 0.05);
+        }
+        .about-grid .text {
+            flex: 2;
+        }
+        .about-grid .text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #f0e8d0;
+        }
+        .about-grid .text h3 i {
+            color: #d4af37;
+        }
+        .about-grid .text p {
+            color: #b8a880;
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+        .about-grid .image {
+            flex: 1;
+            text-align: center;
+            min-width: 160px;
+        }
+        .about-grid .image img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 50%;
+            border: 3px solid rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.03);
+            transition: 0.3s;
+        }
+        .about-grid .image img:hover {
+            transform: scale(1.05) rotate(2deg);
+            border-color: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 80px rgba(212, 175, 55, 0.06);
+        }
+
+        /* ---------- CONTACT / CTA ---------- */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95), rgba(26, 20, 8, 0.95));
+            backdrop-filter: blur(16px);
+            padding: 4rem 3rem;
+            border-radius: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.06);
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(212, 175, 55, 0.02), transparent 70%);
+            pointer-events: none;
+        }
+        .cta-box h2 {
+            font-size: 2.6rem;
+            margin-bottom: 0.8rem;
+            color: #f0e8d0;
+        }
+        .cta-box h2 i {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cta-box p {
+            color: #b8a880;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            font-size: 1.05rem;
+        }
+        .cta-box .btn-primary {
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            box-shadow: 0 4px 24px rgba(212, 175, 55, 0.2);
+            padding: 0.9rem 2.8rem;
+            font-size: 1.05rem;
+            color: #0a0a0a;
+        }
+        .cta-box .btn-primary:hover {
+            box-shadow: 0 8px 50px rgba(212, 175, 55, 0.3);
+        }
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            color: #b8a880;
+            font-size: 0.9rem;
+        }
+        .contact-details i {
+            color: #d4af37;
+            margin-right: 0.5rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .main-footer {
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.03);
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #f0e8d0;
+        }
+        .footer-col p,
+        .footer-col a {
+            color: #8a7a50;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.4rem;
+            transition: 0.2s;
+        }
+        .footer-col a:hover {
+            color: #d4af37;
+            transform: translateX(4px);
+        }
+        .footer-col .social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .footer-col .social a {
+            font-size: 1.2rem;
+            color: #8a7a50;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .footer-col .social a:hover {
+            color: #ffd700;
+            transform: translateY(-4px) scale(1.1);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 175, 55, 0.03);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: #6a5a3a;
+            font-size: 0.85rem;
+        }
+        .footer-bottom strong {
+            color: #d4af37;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .header-flex {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+            .hero-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .hero-stats {
+                justify-content: center;
+                gap: 2rem;
+            }
+            .hero-stats .stat {
+                text-align: center;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+            .page-section h2 {
+                font-size: 2rem;
+            }
+            .about-grid {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            .cta-box {
+                padding: 2.5rem 1.5rem;
+            }
+            .cta-box h2 {
+                font-size: 2rem;
+            }
+            .glow-orb {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .hero-stats .stat {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+
+    <!-- Gold Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo" onclick="navigateTo('home')">Sohan <small>· NovaCore</small></div>
+            <ul class="nav-links">
+                <li><a class="active" data-page="home" onclick="navigateTo('home')">Home</a></li>
+                <li><a data-page="features" onclick="navigateTo('features')">Features</a></li>
+                <li><a data-page="pricing" onclick="navigateTo('pricing')">Pricing</a></li>
+                <li><a data-page="testimonials" onclick="navigateTo('testimonials')">Testimonials</a></li>
+                <li><a data-page="about" onclick="navigateTo('about')">About</a></li>
+            </ul>
+            <button class="btn-outline" onclick="navigateTo('contact')"><span><i class="fas fa-crown"></i> Get Started</span></button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== HOME ========== -->
+        <section id="page-home" class="page-section active">
+            <div class="container hero-flex">
+                <div class="hero-content">
+                    <span class="badge"><i class="fas fa-crown"></i> v3.0 just launched</span>
+                    <h1>Build smarter <br /><i>with NovaCore</i></h1>
+                    <p>Design, collaborate, and launch faster than ever. A premium platform for creators who want to make an impact.</p>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="navigateTo('contact')"><span><i class="fas fa-arrow-right"></i> Start free trial</span></button>
+                        <button class="btn-secondary" onclick="navigateTo('features')"><i class="fas fa-play"></i> Explore features</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="number">12K+ <span class="trend"><i class="fas fa-arrow-up"></i></span></div>
+                            <div class="label">Active teams</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number">99.9%</div>
+                            <div class="label">Uptime</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number">4.9★</div>
+                            <div class="label">User rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-wrapper">
+                        <img src="C:\Users\Rohan\Desktop\PH.jpeg" alt="Sohan Bhosale - NovaCore" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FEATURES ========== -->
+        <section id="page-features" class="page-section">
+            <div class="container">
+                <div class="section-label">Why NovaCore</div>
+                <h2>Everything you need to <br /><i>bring your ideas to life</i></h2>
+                <p class="sub-text">Powerful tools, beautiful design, and the flexibility to build anything you can imagine.</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <span class="icon"><i class="fas fa-bolt"></i></span>
+                        <h3>Lightning fast</h3>
+                        <p>Optimised for speed with edge‑caching, smart preloading, and CDN delivery worldwide.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon"><i class="fas fa-paint-brush"></i></span>
+                        <h3>Design system</h3>
+                        <p>Flexible components, dark mode, pixel‑perfect layouts, and full theming support.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon"><i class="fas fa-users"></i></span>
+                        <h3>Team sync</h3>
+                        <p>Real‑time collaboration with comments, versioning, permissions, and activity feeds.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon"><i class="fas fa-shield-alt"></i></span>
+                        <h3>Enterprise security</h3>
+                        <p>Bank‑grade encryption, SSO, 2FA, and granular access controls for your team.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon"><i class="fas fa-chart-line"></i></span>
+                        <h3>Analytics</h3>
+                        <p>Understand your users with built‑in dashboards, custom reports, and real‑time insights.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon"><i class="fas fa-cloud-upload-alt"></i></span>
+                        <h3>Cloud sync</h3>
+                        <p>Access your work anywhere, with automatic backup, version history, and offline support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PRICING ========== -->
+        <section id="page-pricing" class="page-section">
+            <div class="container">
+                <div class="section-label">Pricing</div>
+                <h2>Choose the plan that <br /><i>fits your needs</i></h2>
+                <p class="sub-text">Flexible pricing for teams of all sizes. Upgrade or downgrade anytime.</p>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="plan-name">Starter</div>
+                        <div class="price">$0 <small>/mo</small></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 3 projects</li>
+                            <li><i class="fas fa-check"></i> 10 GB storage</li>
+                            <li><i class="fas fa-check"></i> Basic support</li>
+                            <li><i class="fas fa-check"></i> 1 team member</li>
+                        </ul>
+                        <button class="btn-outline" onclick="navigateTo('contact')"><span>Get started</span></button>
+                    </div>
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">★ Most Popular</div>
+                        <div class="plan-name">Pro</div>
+                        <div class="price">$19 <small>/mo</small></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Unlimited projects</li>
+                            <li><i class="fas fa-check"></i> 100 GB storage</li>
+                            <li><i class="fas fa-check"></i> Priority support</li>
+                            <li><i class="fas fa-check"></i> Team collaboration</li>
+                            <li><i class="fas fa-check"></i> Advanced analytics</li>
+                        </ul>
+                        <button class="btn-primary" onclick="navigateTo('contact')" style="width:100%;"><span>Start trial</span></button>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="plan-name">Enterprise</div>
+                        <div class="price">$49 <small>/mo</small></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Everything in Pro</li>
+                            <li><i class="fas fa-check"></i> 1 TB storage</li>
+                            <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
+                            <li><i class="fas fa-check"></i> Custom integrations</li>
+                            <li><i class="fas fa-check"></i> SLA guarantee</li>
+                        </ul>
+                        <button class="btn-outline" onclick="navigateTo('contact')"><span>Contact sales</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TESTIMONIALS ========== -->
+        <section id="page-testimonials" class="page-section">
+            <div class="container">
+                <div class="section-label">Testimonials</div>
+                <h2>Loved by creators <br /><i>around the world</i></h2>
+                <p class="sub-text">Hear what our community has to say about their experience with NovaCore.</p>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote>"NovaCore cut our launch time in half. The design is beautiful and the team loved working with it."</blockquote>
+                        <div class="author">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%232a2215'/%3E%3Ccircle cx='22' cy='16' r='8' fill='%234a3a25'/%3E%3Cpath d='M8 34 Q22 26 36 34 L36 38 L8 38 Z' fill='%233a2a1a'/%3E%3C/svg%3E" alt="avatar" />
+                            <div>
+                                <div class="name">Sarah Chen</div>
+                                <div class="role">Product Designer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote>"Finally a tool that combines simplicity with power. My go‑to platform for every project."</blockquote>
+                        <div class="author">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%232a2215'/%3E%3Ccircle cx='22' cy='16' r='8' fill='%234a3a25'/%3E%3Cpath d='M8 34 Q22 26 36 34 L36 38 L8 38 Z' fill='%233a2a1a'/%3E%3C/svg%3E" alt="avatar" />
+                            <div>
+                                <div class="name">Marcus Rivera</div>
+                                <div class="role">Startup Founder</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote>"The best investment we made this year. NovaCore transformed our entire workflow."</blockquote>
+                        <div class="author">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%232a2215'/%3E%3Ccircle cx='22' cy='16' r='8' fill='%234a3a25'/%3E%3Cpath d='M8 34 Q22 26 36 34 L36 38 L8 38 Z' fill='%233a2a1a'/%3E%3C/svg%3E" alt="avatar" />
+                            <div>
+                                <div class="name">Amara Okafor</div>
+                                <div class="role">CTO, TechFlow</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ABOUT ========== -->
+        <section id="page-about" class="page-section">
+            <div class="container">
+                <div class="section-label">About us</div>
+                <h2>We're on a mission <br /><i>to empower creators</i></h2>
+                <p class="sub-text">Building the future of creative collaboration, one feature at a time.</p>
+                <div class="about-grid">
+                    <div class="text">
+                        <h3><i class="fas fa-crown"></i> Built by <i style="color:#d4af37;">Sohan</i> & the team</h3>
+                        <p>NovaCore was founded in 2022 with a simple belief: building great products should be accessible to everyone. We've since grown into a team of 20 passionate individuals from 8 different countries.</p>
+                        <p>Our platform powers over 12,000 teams worldwide, from solo creators to Fortune 500 companies. We're committed to open standards, privacy, and continuous innovation.</p>
+                        <p><i class="fas fa-heart" style="color:#d4af37;"></i> We love what we do, and it shows in every pixel we ship.</p>
+                        <div style="margin-top:1rem;display:flex;gap:1.5rem;flex-wrap:wrap;">
+                            <span><i class="fas fa-check-circle" style="color:#d4af37;"></i> 5,000+ projects launched</span>
+                            <span><i class="fas fa-check-circle" style="color:#d4af37;"></i> 99.9% satisfaction</span>
+                            <span><i class="fas fa-check-circle" style="color:#d4af37;"></i> 24/7 support</span>
+                        </div>
+                    </div>
+                    <div class="image">
+                        <img src="C:\Users\Rohan\Desktop\PH.jpeg" alt="Sohan Bhosale - Developer" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section id="page-contact" class="page-section">
+            <div class="container">
+                <div class="section-label">Get in touch</div>
+                <h2>Let's build something <br /><i>amazing together</i></h2>
+                <p class="sub-text">Ready to take your projects to the next level? We're here to help.</p>
+                <div class="cta-box">
+                    <h2>Ready to get <i>started</i>?</h2>
+                    <p>Join thousands of teams already building with NovaCore. No credit card required.</p>
+                    <button class="btn-primary" onclick="alert('Thanks for your interest, Sohan! We\'ll reach out within 24 hours.')">
+                        <span><i class="fas fa-crown"></i> Start free trial</span>
+                    </button>
+                    <div class="contact-details">
+                        <span><i class="fas fa-envelope"></i> sohan@novacore.dev</span>
+                        <span><i class="fas fa-phone"></i> +1 (555) 000-9999</span>
+                        <span><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>NovaCore <span style="color:#8a7a50;font-weight:400;">by Sohan</span></h4>
+                    <p>Design smarter, launch faster. Built for modern teams.</p>
+                    <div class="social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#" onclick="navigateTo('features')">Features</a>
+                    <a href="#" onclick="navigateTo('pricing')">Pricing</a>
+                    <a href="#">Integrations</a>
+                    <a href="#">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#" onclick="navigateTo('about')">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#" onclick="navigateTo('contact')">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">Community</a>
+                    <a href="#">Support</a>
+                    <a href="#">Status</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NovaCore by <strong>Sohan Bhosale</strong>. Crafted with <i class="fas fa-heart" style="color:#d4af37;"></i> by creative minds.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ----- Gold Particles -----
+        (function() {
+            const container = document.getElementById('particles');
+            const count = 50;
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = 2 + Math.random() * 4;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = 20 + Math.random() * 30 + 's';
+                particle.style.animationDelay = Math.random() * 25 + 's';
+                particle.style.opacity = 0.2 + Math.random() * 0.4;
+                container.appendChild(particle);
+            }
+        })();
+
+        // ----- SPA NAVIGATION -----
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (history.pushState) {
+                history.pushState(null, null, '#' + pageId);
+            }
+        }
+
+        // ----- Handle hash on load & back/forward -----
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && document.getElementById('page-' + hash)) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home');
+            }
+        });
+
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && document.getElementById('page-' + hash)) {
+                navigateTo(hash);
+            }
+        });
+    </script>
+
+</body>
+</html>
